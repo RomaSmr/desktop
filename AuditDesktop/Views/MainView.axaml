@@ -1,0 +1,136 @@
+<Window
+  x:Class="AuditDesktop.Views.MainView"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  Title="MainView"
+  Width="800"
+  Height="600"
+  d:DesignHeight="450"
+  d:DesignWidth="800"
+  mc:Ignorable="d">
+
+  <DockPanel>
+    <!-- Сайдбар -->
+    <StackPanel
+      Width="200"
+      Background="#2B2B2B"
+      DockPanel.Dock="Left">
+      <!-- Заголовок -->
+      <StackPanel
+        Margin="16,24,16,16"
+        HorizontalAlignment="Stretch"
+        Orientation="Horizontal">
+        <TextBlock FontSize="24" Text="🏠" />
+        <TextBlock
+          Margin="8,0,0,0"
+          VerticalAlignment="Center"
+          FontSize="16"
+          FontWeight="SemiBold"
+          Foreground="White"
+          Text="AuditDesktop" />
+      </StackPanel>
+
+      <Rectangle Height="1" Margin="16,0" Fill="#3C3C3C" />
+
+      <!-- Кнопки -->
+      <Button
+        Padding="16"
+        HorizontalAlignment="Stretch"
+        Background="Transparent"
+        BorderBrush="Transparent"
+        Click="OnHomeClick"
+        ToolTip.Tip="Главная">
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <TextBlock FontSize="20" Text="🏡" />
+          <TextBlock
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            FontSize="16"
+            Foreground="White"
+            Text=" Главная" />
+        </StackPanel>
+      </Button>
+
+      <Button
+        Padding="16"
+        HorizontalAlignment="Stretch"
+        Background="Transparent"
+        BorderBrush="Transparent"
+        Click="OnOrdersClick"
+        ToolTip.Tip="Заказы">
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <TextBlock FontSize="20" Text="📦" />
+          <TextBlock
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            FontSize="16"
+            Foreground="White"
+            Text=" Заказы" />
+        </StackPanel>
+      </Button>
+
+      <Button
+        Padding="16"
+        HorizontalAlignment="Stretch"
+        Background="Transparent"
+        BorderBrush="Transparent"
+        Click="OnHardwareClick"
+        ToolTip.Tip="Оборудование">
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <TextBlock FontSize="20" Text="💻" />
+          <TextBlock
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            FontSize="16"
+            Foreground="White"
+            Text=" Оборудование" />
+        </StackPanel>
+      </Button>
+
+      <Button
+        Padding="16"
+        HorizontalAlignment="Stretch"
+        Background="Transparent"
+        BorderBrush="Transparent"
+        Click="OnChartsClick"
+        ToolTip.Tip="Диаграммы">
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <TextBlock FontSize="20" Text="📊" />
+          <TextBlock
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            FontSize="16"
+            Foreground="White"
+            Text=" Диаграммы" />
+        </StackPanel>
+      </Button>
+
+
+      <Button
+        Padding="16"
+        HorizontalAlignment="Stretch"
+        Background="Transparent"
+        BorderBrush="Transparent"
+        Click="OnExitClick"
+        ToolTip.Tip="Выход">
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <TextBlock FontSize="20" Text="🚪" />
+          <TextBlock
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            FontSize="16"
+            Foreground="White"
+            Text=" Выход" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+
+    <!-- Контент — здесь будет отображаться текущее представление -->
+    <ContentControl
+      Name="MainContent"
+      DockPanel.Dock="Right"
+      Background="#1E1E1E" />
+  </DockPanel>
+</Window>

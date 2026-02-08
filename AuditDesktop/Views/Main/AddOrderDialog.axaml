@@ -1,0 +1,71 @@
+<Window
+  x:Class="AuditDesktop.Views.Main.AddOrderDialog"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:models="clr-namespace:AuditDesktop.Models"
+  Title="Новый заказ"
+  Width="400"
+  Height="320"
+  Background="#1E1E1E"
+  Foreground="#E0E0E0">
+
+  <Grid>
+    <!-- Основной интерфейс -->
+    <StackPanel Margin="20" Spacing="0">
+      <TextBlock Margin="0,0,0,10" Text="Номер заказа" />
+      <TextBox x:Name="NumberInput" Watermark="Введите номер" />
+
+      <TextBlock Margin="0,15,0,10" Text="Клиент" />
+      <ComboBox x:Name="ClientComboBox">
+        <ComboBox.ItemTemplate>
+          <DataTemplate DataType="models:Client">
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+
+      <!-- Панель ошибки — теперь прямо под полем "Клиент", не перекрывает -->
+      <Border
+        x:Name="ErrorPanel"
+        Margin="0,10,0,0"
+        Padding="8"
+        Background="#ff3939"
+        CornerRadius="6"
+        IsVisible="False">
+        <StackPanel Spacing="2">
+          <TextBlock
+            x:Name="ErrorTitle"
+            FontWeight="SemiBold"
+            FontSize="13"
+            Foreground="#FFFFFF"
+            Text="Ошибка" />
+          <TextBlock
+            x:Name="ErrorMessage"
+            FontSize="12"
+            Foreground="#FFFFFF"
+            TextWrapping="Wrap"
+            Text="Сообщение об ошибке" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel
+        Margin="0,20,0,0"
+        HorizontalAlignment="Right"
+        Orientation="Horizontal">
+        <Button
+          x:Name="CancelButton"
+          Width="100"
+          Margin="0,0,10,0"
+          Background="#a00"
+          Content="Отмена"
+          IsCancel="True" />
+        <Button
+          x:Name="OkButton"
+          Width="100"
+          Background="#007ACC"
+          Content="Сохранить"
+          IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Window>

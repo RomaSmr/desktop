@@ -1,0 +1,178 @@
+<UserControl
+  x:Class="AuditDesktop.Views.Main.OrdersView"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:models="using:AuditDesktop.Models">
+
+  <!--  Глобальные стили для тёмной темы  -->
+  <UserControl.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="#E0E0E0" />
+    </Style>
+    <Style Selector="Border">
+      <Setter Property="BorderBrush" Value="#444" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#007ACC" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="#005A9E" />
+      <Setter Property="Margin" Value="5" />
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="MinWidth" Value="100" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#005A9E" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer Background="#1E1E1E">
+    <StackPanel Margin="20">
+
+      <!--  Заголовок и кнопки в одной строке  -->
+      <Grid Margin="0,0,0,20">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Заголовок слева  -->
+        <TextBlock
+          Grid.Column="0"
+          VerticalAlignment="Center"
+          FontSize="24"
+          FontWeight="600"
+          Text="Список заказов" />
+
+        <!--  Кнопки справа  -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button
+            Width="120"
+            Click="OnAddOrderClicked"
+            Content="Добавить заказ" />
+          <Button
+            Width="100"
+            Click="OnRefreshClicked"
+            Content="Обновить" />
+          <Button
+            Width="120"
+            Click="OnExportToPdfClicked"
+            Content="Экспорт в PDF" />
+        </StackPanel>
+      </Grid>
+
+      <!--  Таблица с заказами  -->
+      <Border BorderThickness="1" CornerRadius="4">
+        <StackPanel>
+
+          <!--  Заголовки таблицы  -->
+          <Border BorderThickness="0,0,0,1">
+            <Grid Background="#2D2D2D">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="100" />
+              </Grid.ColumnDefinitions>
+
+              <TextBlock
+                Grid.Column="0"
+                Margin="10,5"
+                FontWeight="600"
+                Text="№" />
+              <TextBlock
+                Grid.Column="1"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Клиент" />
+              <TextBlock
+                Grid.Column="2"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Статус" />
+              <TextBlock
+                Grid.Column="3"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Приоритет" />
+              <TextBlock
+                Grid.Column="4"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Дедлайн" />
+              <TextBlock
+                Grid.Column="5"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Прораб" />
+              <TextBlock
+                Grid.Column="6"
+                Margin="10,5"
+                FontWeight="600"
+                Text="Создан" />
+            </Grid>
+          </Border>
+
+          <!--  Список заказов  -->
+          <ItemsControl x:Name="OrdersList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:Order">
+                <Grid Background="#252525">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="100" />
+                  </Grid.ColumnDefinitions>
+
+                  <TextBlock
+                    Grid.Column="0"
+                    Margin="10,5"
+                    Text="{Binding Number}" />
+                  <TextBlock
+                    Grid.Column="1"
+                    Margin="10,5"
+                    Text="{Binding Client.Name}" />
+                  <TextBlock
+                    Grid.Column="2"
+                    Margin="10,5"
+                    Text="{Binding Status}" />
+                  <TextBlock
+                    Grid.Column="3"
+                    Margin="10,5"
+                    Text="{Binding Priority}" />
+                  <TextBlock
+                    Grid.Column="4"
+                    Margin="10,5"
+                    Text="{Binding Deadline, StringFormat='{}{0:dd.MM.yyyy}'}" />
+                  <TextBlock
+                    Grid.Column="5"
+                    Margin="10,5"
+                    Text="{Binding Foreman.Full_name}" />
+                  <TextBlock
+                    Grid.Column="6"
+                    Margin="10,5"
+                    Text="{Binding CreatedAt, StringFormat='{}{0:dd.MM HH:mm}'}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Vertical" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

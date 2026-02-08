@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AuditDesktop.Views.Main.HomeView"
+             Background="#1E1E1E">
+
+  <ScrollViewer Padding="32" VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="28">
+
+      <!-- Заголовок -->
+      <StackPanel Spacing="8">
+        <TextBlock FontSize="32" Foreground="White" Text="Добро пожаловать в AuditDesktop!" FontWeight="SemiBold"/>
+        <TextBlock FontSize="16" Foreground="#CCCCCC" Text="Удобная система учёта оборудования и заказов."/>
+      </StackPanel>
+
+      <!-- Раздел "Возможности" -->
+      <StackPanel Spacing="16">
+        <TextBlock FontSize="20" Foreground="White" Text="📋 Основные разделы" Margin="0,0,0,12"/>
+
+        <!-- Главная -->
+        <Border Background="#2B2B2B" CornerRadius="8" Padding="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="🏠" FontSize="20" VerticalAlignment="Center"/>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Главная" FontSize="16" Foreground="White" FontWeight="SemiBold"/>
+              <TextBlock Text="Обзор системы. Вы находитесь здесь — это стартовая страница." FontSize="13" Foreground="#CCCCCC"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Заказы -->
+        <Border Background="#2B2B2B" CornerRadius="8" Padding="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="📦" FontSize="20" VerticalAlignment="Center"/>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Заказы" FontSize="16" Foreground="White" FontWeight="SemiBold"/>
+              <TextBlock Text="Учёт и управление заказами на оборудование. Создание, редактирование, статусы." FontSize="13" Foreground="#CCCCCC"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Оборудование -->
+        <Border Background="#2B2B2B" CornerRadius="8" Padding="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="💻" FontSize="20" VerticalAlignment="Center"/>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Оборудование" FontSize="16" Foreground="White" FontWeight="SemiBold"/>
+              <TextBlock Text="Список всего оборудования с фильтрами, поиском и детальной информацией." FontSize="13" Foreground="#CCCCCC"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Диаграммы -->
+        <Border Background="#2B2B2B" CornerRadius="8" Padding="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="📊" FontSize="20" VerticalAlignment="Center"/>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Диаграммы" FontSize="16" Foreground="White" FontWeight="SemiBold"/>
+              <TextBlock Text="Графики и аналитика: загрузка оборудования, объёмы заказов и т.д." FontSize="13" Foreground="#CCCCCC"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Подсказка -->
+      <TextBlock FontSize="14" Foreground="#888888" TextWrapping="Wrap" TextAlignment="Center">
+        Используйте сайдбар слева, чтобы переключаться между разделами.
+      </TextBlock>
+
+      <!-- Футер -->
+      <TextBlock FontSize="12" Foreground="#555555" Text="AuditDesktop • Система учёта для IT-инфраструктуры" TextAlignment="Center"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
